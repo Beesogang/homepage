@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "caption": "2026F KECS@제주",
+      "date": "2026.11",
+      "src": "assets/img/uploads/image.jpeg",
+      "images": [
+        "assets/img/uploads/image-1-.jpeg",
+        "assets/img/uploads/image-2-.jpeg",
+        "assets/img/uploads/image-3-.jpeg"
+      ]
+    },
+    {
       "caption": "Seminar#5 from Prof. Sujong Chae (Pukyong National U)",
       "date": "2026.11",
       "src": "assets/img/uploads/261111-채수종교수세미나.jpg"
