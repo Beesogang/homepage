@@ -51,14 +51,6 @@
     },
     {
       "num": "",
-      "title": "POP for Batteries",
-      "authors": "Eunbee Kim†, Myungsun Kim†, Yujin Park†, Jin Yong Kwon, Onur Buyukcakir*, Jaegeon Ryu*",
-      "venue": "In preparation, 2027",
-      "year": 2027,
-      "status": "inprep"
-    },
-    {
-      "num": "",
       "title": "Composite electrode",
       "authors": "Jimin Kim†, Jin Yong Kwon†,..., Se Hun Joo*, Jaegeon Ryu*",
       "venue": "In preparation, 2027",
@@ -71,6 +63,14 @@
       "authors": "Jin Yong Kwon†, Ho Yeon Jang†, Jaehee Han, Hyungmin Park, Seoin Back*, Jaegeon Ryu*",
       "venue": "In preparation, 2026",
       "year": 2026,
+      "status": "inprep"
+    },
+    {
+      "num": "",
+      "title": "Electrochemically Inactive Porous Organic Polymers as Multifunctional Auxiliary Components for Rechargeable Batteries",
+      "authors": "Eunbee Kim†, Myungsun Kim†, Yujin Park†, Jin Yong Kwon, Onur Buyukcakir*, Jaegeon Ryu*",
+      "venue": "In preparation, 2027",
+      "year": 2027,
       "status": "inprep"
     },
     {
@@ -94,12 +94,12 @@
       "impact": "IF=29.1, JCR Top 1.8%",
       "num": "73",
       "highProfile": true,
-      "authors": "Jin Yong Kwon†, Jihong Lyu†, Junsu Son†, Seung Hwi Han, Gijung Han, Dong-Yeob Han, Jaehee Han, Gyuri Kim, Hyungmin Park, Tae Kyung Lee*, Jin Chul Kim*, Jaegeon Ryu*",
-      "venue": "Advanced Materials, e75684, 2026",
+      "authors": "Jin Yong Kwon†, Jihong Lyu†, Junsu Son†, Seung Hwi Han, Gijung Lee, Dong-Yeob Han, Jaehee Han, Gyuri Kim, Hyungmin Park, Tae Kyung Lee*, Jin Chul Kim*, Jaegeon Ryu*",
+      "venue": "Advanced Materials, 2026, 38(68), e75684",
       "status": "published",
       "title": "Deciphering Roles of Interfacial Tunable Primer for High Active Material Contents Pure Silicon Electrodes",
       "year": 2026,
-      "doi": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75684"
+      "doi": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75684?af=R"
     },
     {
       "num": "72",
