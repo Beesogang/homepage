@@ -92,6 +92,13 @@ function buildFooter() {
             <a href="https://sites.google.com/view/jryugroup/home">Legacy site</a>
           </p>
         </div>
+        <div class="f-col">
+          <h4>Visitors</h4>
+          <a class="f-visitors" href="https://info.flagcounter.com/HQhz" target="_blank" rel="noopener" title="방문자 통계 (국가별)">
+            <img src="https://s05.flagcounter.com/count2/HQhz/bg_141922/txt_FFFFFF/border_2A3444/columns_4/maxflags_12/viewers_0/labels_0/pageviews_1/flags_0/percent_0/"
+                 alt="Flag Counter — visitors by country" loading="lazy">
+          </a>
+        </div>
       </div>
     </footer>
   `);

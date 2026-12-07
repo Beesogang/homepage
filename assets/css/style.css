@@ -821,6 +821,8 @@ section.block.alt { background: var(--surface-2); border-top: 1px solid var(--li
 .site-footer a { color: var(--accent); }
 .site-footer .f-col { max-width: 320px; }
 .site-footer .f-col h4 { color:#fff; font-size:.95rem; margin-bottom:8px; }
+.site-footer .f-visitors { display:inline-block; line-height:0; }
+.site-footer .f-visitors img { display:block; max-width:100%; height:auto; border-radius:8px; }
 
 /* ------------------------------------------------------- responsive */
 @media (max-width: 900px) {
