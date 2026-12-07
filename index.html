@@ -14,20 +14,23 @@
 
   <section class="hero">
     <div class="wrap">
-      <div class="hero-top">
-        <div class="hero-copy">
+      <div class="hero-head">
+        <div class="hero-head-copy">
           <span class="mono eyebrow">BEE Laboratory · Sogang University</span>
           <h1>Disruptive battery technologies by chemistry, materials, engineering.</h1>
-          <div class="hero-cta">
-            <a class="btn btn-solid" href="mailto:jryu@sogang.ac.kr?subject=Joining%20BEE%20Lab">Join the lab</a>
-            <a class="btn btn-ghost" href="research.html">Explore research</a>
-          </div>
         </div>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="mailto:jryu@sogang.ac.kr?subject=Joining%20BEE%20Lab">Join the lab</a>
+          <a class="btn btn-ghost" href="research.html">Explore research</a>
+        </div>
+      </div>
 
+      <div class="hero-media">
         <figure class="hero-workflow">
           <img src="assets/img/workflow-v2.gif" width="820" height="600"
                alt="Battery R&D workflow — material synthesis, electrode fabrication, cell assembly, and cell evaluation">
         </figure>
+        <figure class="hero-carousel" id="hero-carousel" aria-label="Lab gallery"></figure>
       </div>
 
       <div class="stats" id="hero-stats"></div>
@@ -87,6 +90,6 @@
   </section>
 
   <script src="assets/js/main.js"></script>
-  <script>window.__PAGE_INIT__ = () => { renderStats("hero-stats"); renderNews("news-home", { compact: true }); };</script>
+  <script>window.__PAGE_INIT__ = () => { renderStats("hero-stats"); renderHeroCarousel("hero-carousel"); renderNews("news-home", { compact: true }); };</script>
 </body>
 </html>

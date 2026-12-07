@@ -476,6 +476,58 @@ function renderGallery(mountId) {
   });
 }
 
+/* --------------------------------------------------- render: HERO CAROUSEL */
+function renderHeroCarousel(mountId) {
+  const mount = document.getElementById(mountId);
+  if (!mount || typeof GALLERY === "undefined") return;
+
+  // 갤러리 전체 사진을 최신순(GALLERY 순서)으로 평탄화
+  const slides = [];
+  GALLERY.forEach(g => {
+    let imgs = Array.isArray(g.images) ? g.images.filter(Boolean) : [];
+    if (!imgs.length && g.src) imgs = [g.src];
+    imgs.forEach(src => slides.push({ src, caption: g.caption || "", date: g.date || "" }));
+  });
+  const MAX = 14;
+  const list = slides.slice(0, MAX);
+
+  if (!list.length) {
+    mount.innerHTML = `<div class="hc-empty">갤러리 사진이 아직 없습니다.</div>`;
+    return;
+  }
+
+  mount.innerHTML = `
+    ${list.map((s, i) => `
+      <div class="hc-slide${i === 0 ? " active" : ""}">
+        <img src="${esc(s.src)}" alt="${esc(s.caption || "Lab gallery")}" ${i === 0 ? "" : 'loading="lazy"'} decoding="async">
+        ${(s.caption || s.date) ? `<div class="hc-cap">${esc(s.caption || "")}${s.date ? `<span class="hc-date">${esc(s.date)}</span>` : ""}</div>` : ""}
+      </div>`).join("")}
+    <a class="hc-link" href="gallery.html">Gallery →</a>
+    <button class="hc-nav hc-prev" aria-label="Previous photo">‹</button>
+    <button class="hc-nav hc-next" aria-label="Next photo">›</button>
+    <div class="hc-dots">${list.map((_, i) => `<button class="hc-dot${i === 0 ? " active" : ""}" aria-label="Photo ${i + 1}"></button>`).join("")}</div>`;
+
+  const slideEls = [...mount.querySelectorAll(".hc-slide")];
+  const dotEls = [...mount.querySelectorAll(".hc-dot")];
+  let cur = 0, timer = null;
+
+  const show = (i) => {
+    cur = (i + slideEls.length) % slideEls.length;
+    slideEls.forEach((el, k) => el.classList.toggle("active", k === cur));
+    dotEls.forEach((el, k) => el.classList.toggle("active", k === cur));
+  };
+  const next = () => show(cur + 1);
+  const start = () => { if (slideEls.length > 1 && !timer) timer = setInterval(next, 3800); };
+  const stop = () => { clearInterval(timer); timer = null; };
+
+  mount.querySelector(".hc-next").addEventListener("click", () => { show(cur + 1); stop(); start(); });
+  mount.querySelector(".hc-prev").addEventListener("click", () => { show(cur - 1); stop(); start(); });
+  dotEls.forEach((d, i) => d.addEventListener("click", () => { show(i); stop(); start(); }));
+  mount.addEventListener("mouseenter", stop);
+  mount.addEventListener("mouseleave", start);
+  start();
+}
+
 /* --------------------------------------------------- data loading */
 // 데이터는 data/json/*.json 에서 불러옵니다. (/admin 편집 화면이 이 파일들을 수정)
 // 온라인(웹서버/Netlify)에서 동작합니다. 로컬에서 미리보려면 웹서버로 여세요:
