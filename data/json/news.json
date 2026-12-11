@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "type": "paper",
+      "text": "Congrats! Jin Yong's paper has been accepted in Journal of Energy Storage (5V-class binder).",
+      "date": "2026.12"
+    },
+    {
+      "type": "misc",
+      "text": "Jin Yong and Younsang gave oral presentations and Eunbee presented a poster at the 51st Meeting of the Korean Electrochemical Society (KECS, Jeju).",
+      "date": "2026.11"
+    },
+    {
       "type": "welcome",
       "text": "We hosted an invited talk from Prof. Sujong Chae (Pukyong U) on Si anode design",
       "date": "2026.11"
@@ -14,6 +24,11 @@
       "type": "paper",
       "text": "Congrats! Younsang and Jaehee's paper has been accepted in Applied Physics Reviews (Electrolyte).",
       "date": "2026.11"
+    },
+    {
+      "type": "misc",
+      "text": "Jin Yong and Younsang gave oral presentations and Prof. Ryu chaired a session at the 250th ECS Meeting (Calgary, Canada).",
+      "date": "2026.10"
     },
     {
       "date": "2026.10",
