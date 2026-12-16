@@ -361,18 +361,27 @@ async function fetchCitations(scope) {
   const metas = [...root.querySelectorAll(".pub-meta[data-doi]")].filter(m => m.dataset.doi);
   if (!metas.length) return;
 
-  const CACHE_KEY = "bee_openalex_cites_v1";
+  const CACHE_KEY = "bee_openalex_cites_v2";
   const MAX_AGE = 12 * 3600 * 1000;           // 12h: 즉시 표시용 캐시, 이후 백그라운드 갱신
-  const ORCID = "0000-0002-5290-6192";        // Jaegeon Ryu
+  const ORCID = "0000-0002-5290-6192";        // Jaegeon Ryu (제목 폴백용)
   const MAILTO = "jryu@sogang.ac.kr";         // OpenAlex polite pool
 
-  const norm = (s) => {
+  const normDoi = (s) => {
     const m = /10\.\d{4,9}\/[^\s"']+/.exec(s || "");
     return m ? m[0].split(/[?#]/)[0].replace(/[).,;]+$/, "").toLowerCase() : "";
   };
+  const SUB = "₀₁₂₃₄₅₆₇₈₉", SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const normTitle = (s) => {
+    s = (s || "").toLowerCase(); let o = "";
+    for (const ch of s) { const a = SUB.indexOf(ch), b = SUP.indexOf(ch); o += a >= 0 ? String(a) : b >= 0 ? String(b) : ch; }
+    return o.replace(/[^a-z0-9]/g, "");
+  };
+  const titleOf = (m) => { const c = m.closest(".pub"), t = c && c.querySelector(".pub-title"); return t ? normTitle(t.textContent) : ""; };
+
   const paint = (map) => {
     metas.forEach(m => {
-      const n = map[m.dataset.doi];
+      let n = map[m.dataset.doi];
+      if (n == null) n = map["t:" + titleOf(m)];
       m.querySelectorAll(".cite-badge").forEach(e => e.remove());
       if (n == null) return;
       const sep = document.createElement("span"); sep.className = "m-sep cite-badge"; sep.textContent = "·";
@@ -382,7 +391,7 @@ async function fetchCitations(scope) {
     });
   };
 
-  // 1) 캐시가 있으면 즉시 표시
+  // 0) 캐시가 있으면 즉시 표시
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
   if (cached && cached.map) {
@@ -390,28 +399,40 @@ async function fetchCitations(scope) {
     if (cached.t && (Date.now() - cached.t) < MAX_AGE) return;   // 충분히 최신이면 재요청 생략
   }
 
-  // 2) OpenAlex에서 최신값 수집(ORCID 기준 전체 저작물, cursor 페이지네이션)
+  const map = {};
   try {
-    const map = {};
-    let cursor = "*";
-    for (let i = 0; i < 6 && cursor; i++) {
-      const url = `https://api.openalex.org/works?filter=author.orcid:${ORCID}`
-        + `&select=doi,cited_by_count&per-page=200&cursor=${encodeURIComponent(cursor)}`
-        + `&mailto=${encodeURIComponent(MAILTO)}`;
+    // 1) 페이지의 DOI를 OpenAlex에 '배치'로 직접 조회 (ORCID 무관, 결정적 — 모든 DOI 논문 대상)
+    const dois = [...new Set(metas.map(m => m.dataset.doi).filter(Boolean))];
+    for (let i = 0; i < dois.length; i += 50) {
+      const chunk = dois.slice(i, i + 50);
+      const url = `https://api.openalex.org/works?filter=doi:${chunk.map(encodeURIComponent).join("|")}`
+        + `&select=doi,cited_by_count&per-page=50&mailto=${encodeURIComponent(MAILTO)}`;
       const r = await fetch(url);
-      if (!r.ok) break;
+      if (!r.ok) continue;
       const j = await r.json();
-      (j.results || []).forEach(w => {
-        const d = norm(w.doi);
-        if (d) map[d] = w.cited_by_count || 0;
-      });
-      cursor = j.meta && j.meta.next_cursor;
+      (j.results || []).forEach(w => { const d = normDoi(w.doi); if (d) map[d] = w.cited_by_count || 0; });
+    }
+    // 2) 그래도 못 찾은 논문은 저자(ORCID) 전체 목록에서 제목으로 보완 (안전망)
+    if (metas.some(m => map[m.dataset.doi] == null)) {
+      let cursor = "*";
+      for (let i = 0; i < 4 && cursor; i++) {
+        const url = `https://api.openalex.org/works?filter=author.orcid:${ORCID}`
+          + `&select=doi,cited_by_count,title&per-page=200&cursor=${encodeURIComponent(cursor)}&mailto=${encodeURIComponent(MAILTO)}`;
+        const r = await fetch(url);
+        if (!r.ok) break;
+        const j = await r.json();
+        (j.results || []).forEach(w => {
+          const d = normDoi(w.doi); if (d && map[d] == null) map[d] = w.cited_by_count || 0;
+          const t = normTitle(w.title); if (t) map["t:" + t] = w.cited_by_count || 0;
+        });
+        cursor = j.meta && j.meta.next_cursor;
+      }
     }
     if (Object.keys(map).length) {
       paint(map);
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), map })); } catch (e) {}
     }
-  } catch (e) { /* 오프라인/429 등: 캐시 유지 또는 배지 미표시 */ }
+  } catch (e) { /* 오프라인/한도 초과: 캐시 유지 또는 배지 미표시 */ }
 }
 
 /* --------------------------------------------------- render: PI */

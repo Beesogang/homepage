@@ -110,7 +110,7 @@
       "year": 2026,
       "status": "published",
       "impact": "IF=10.8, JCR Top 8.6%",
-      "doi": "https://pubs.aip.org/aip/apr/article/13/4/041324/3408490/Understanding-electrolyte-chemistry-under-extreme"
+      "doi": "https://doi.org/10.1063/5.0315134"
     },
     {
       "impact": "IF=19.9, JCR Top 4.2%",
@@ -133,7 +133,7 @@
       "status": "published",
       "title": "Spatially Resolved Modulation of the Electrode–Electrolyte Interface in High Li-stoichiometric Battery Anodes",
       "year": 2026,
-      "doi": "https://www.oaepublish.com/articles/energymater.2026.42"
+      "doi": "https://doi.org/10.20517/energymater.2026.42"
     },
     {
       "num": "69",
@@ -142,7 +142,7 @@
       "venue": "Journal of Energy Storage, 2026, 127, 123604",
       "year": 2026,
       "status": "published",
-      "doi": "https://www.sciencedirect.com/science/article/pii/S2352152X26032688",
+      "doi": "https://doi.org/10.1016/j.est.2026.123604",
       "impact": "IF=10.7, JCR Top 14.9%"
     },
     {
@@ -199,7 +199,7 @@
       "status": "published",
       "title": "Dual Dynamic Network Architecture Toward Circular Utilization of Bulk Si-based Anodes for Sustainable Li-ion Batteries",
       "year": 2026,
-      "doi": "https://www.sciencedirect.com/science/article/abs/pii/S138589472512514X"
+      "doi": "https://doi.org/10.1016/j.cej.2025.171667"
     },
     {
       "press": [
@@ -227,7 +227,7 @@
         "Inside Back Cover"
       ],
       "year": 2026,
-      "doi": "https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08103c"
+      "doi": "https://doi.org/10.1039/d5ta08103c"
     },
     {
       "num": "64",
@@ -236,7 +236,7 @@
       "venue": "Journal of Power Sources, 2025, 660, 238530",
       "year": 2025,
       "status": "published",
-      "doi": "https://www.sciencedirect.com/science/article/pii/S0378775325023663",
+      "doi": "https://doi.org/10.1016/j.jpowsour.2025.238530",
       "impact": "IF=7.9, JCR Top 14.8%"
     },
     {
@@ -269,7 +269,7 @@
       "venue": "Chemical Communications, 2025, 61(57), 10432–10448",
       "year": 2025,
       "status": "published",
-      "doi": "https://pubs.rsc.org/en/content/articlelanding/2025/cc/d5cc01312g/unauth",
+      "doi": "https://doi.org/10.1039/d5cc01312g",
       "impact": "IF=4.2, JCR Top 34.9%"
     },
     {
@@ -364,7 +364,7 @@
       "venue": "Journal of Materials Chemistry A, 2024, 12(26), 15996–16006",
       "year": 2024,
       "status": "published",
-      "doi": "https://pubs.rsc.org/en/Content/ArticleLanding/2024/TA/D4TA02422B",
+      "doi": "https://doi.org/10.1039/d4ta02422b",
       "impact": "IF=11.9, JCR Top 8.8%"
     },
     {
@@ -399,7 +399,7 @@
         "Featured Article"
       ],
       "year": 2024,
-      "doi": "https://pubs.aip.org/aip/apr/article/11/1/011315/3268728"
+      "doi": "https://doi.org/10.1063/5.0182553"
     },
     {
       "impact": "IF=20.4, JCR Top 4.2%",
@@ -410,7 +410,7 @@
       "status": "published",
       "title": "Interface Engineering of Si-Based Anodes with Fluorinated Binder Enabling Lean-Additive Lithium-Ion Batteries",
       "year": 2024,
-      "doi": "https://www.sciencedirect.com/science/article/pii/S2405829724000047"
+      "doi": "https://doi.org/10.1016/j.ensm.2024.103176"
     },
     {
       "num": "49",
@@ -419,7 +419,7 @@
       "venue": "Cell Reports Physical Science, 2024, 5, 101768",
       "year": 2024,
       "status": "published",
-      "doi": "https://www.cell.com/cell-reports-physical-science/fulltext/S2666-3864(23)00613-6",
+      "doi": "https://doi.org/10.1016/j.xcrp.2023.101768",
       "impact": "IF=8.9, JCR Top 14.1%"
     },
     {
@@ -551,7 +551,7 @@
       "status": "published",
       "title": "Multiscale Hierarchical Design of Bismuth–Carbon Anodes for Ultrafast-Charging Sodium-Ion Full Battery",
       "year": 2023,
-      "doi": "https://www.sciencedirect.com/science/article/pii/S0169433222037163"
+      "doi": "https://doi.org/10.1016/j.apsusc.2022.156188"
     },
     {
       "impact": "IF=29.4, JCR Top 2.1%",
@@ -573,7 +573,7 @@
       "status": "published",
       "title": "Surficial Amide-enabled Integrated Organic Anode–Binder Electrode for Electrochemical Reversibility and Fast Redox Kinetics in Lithium-ion Batteries",
       "year": 2022,
-      "doi": "https://www.sciencedirect.com/science/article/pii/S016943322201755X"
+      "doi": "https://doi.org/10.1016/j.apsusc.2022.154220"
     }
   ],
   "book_chapters": [
