@@ -562,6 +562,12 @@ section.block.alt { background: var(--surface-2); border-top: 1px solid var(--li
 .pub-meta .m-doi svg { flex: none; }
 .pub-meta .m-doi:hover { color: var(--accent); text-decoration: none; }
 .pub-meta .m-if { font-weight: 600; color: var(--ink-soft); }
+.pub-meta .m-cite { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); }
+.pub-meta .m-cite strong { color: var(--accent-deep); font-weight: 700; }
+.pub-meta .m-cite .mc-src {
+  font-family: var(--font-mono); font-size: .66rem; letter-spacing: .02em;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; line-height: 1.5;
+}
 .pub-meta .m-press a { color: var(--muted); margin: 0 2px; }
 .pub-meta .m-press a:hover { color: var(--accent-deep); }
 

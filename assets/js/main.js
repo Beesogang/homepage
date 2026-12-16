@@ -256,8 +256,9 @@ function renderPublications(mountId) {
     const sp = statusPill(p.status); if (sp) pills.push(sp);
 
     const meta = [];
+    const doiTxt = p.doi ? (/10\.\d{4,9}\/[^\s"']+/.exec(p.doi) || [""])[0] : "";
+    const citeDoi = doiTxt.split(/[?#]/)[0].replace(/[).,;]+$/,"").toLowerCase();
     if (p.doi) {
-      const doiTxt = (/10\.\d{4,9}\/[^\s"']+/.exec(p.doi) || [""])[0];
       meta.push(`<a class="m-doi" href="${p.doi}" target="_blank" rel="noopener">${linkIcon}<span>DOI${doiTxt?`: ${esc(doiTxt)}`:""}</span></a>`);
     }
     if (p.impact) meta.push(`<span class="m-if">${esc(p.impact)}</span>`);
@@ -282,7 +283,7 @@ function renderPublications(mountId) {
           <h3 class="pub-title">${titleHTML}</h3>
           <div class="pub-authors">${boldPI(p.authors)}</div>
           <div class="pub-cite">${esc(p.venue)}</div>
-          ${meta.length?`<div class="pub-meta">${meta.join(`<span class="m-sep">·</span>`)}</div>`:""}
+          ${meta.length?`<div class="pub-meta"${citeDoi?` data-doi="${esc(citeDoi)}"`:""}>${meta.join(`<span class="m-sep">·</span>`)}</div>`:""}
         </div>
         ${media}
       </article>`;
@@ -338,6 +339,7 @@ function renderPublications(mountId) {
   const showcase = renderCoverShowcase();
   if (showcase) mount.append(showcase);
   mount.append(listWrap);
+  fetchCitations(mount);
 
   // Book chapters
   if (typeof BOOK_CHAPTERS !== "undefined" && BOOK_CHAPTERS.length) {
@@ -351,6 +353,65 @@ function renderPublications(mountId) {
     </div>`);
     mount.append(bc);
   }
+}
+
+/* --------------------------------------------------- live citations (OpenAlex) */
+async function fetchCitations(scope) {
+  const root = scope || document;
+  const metas = [...root.querySelectorAll(".pub-meta[data-doi]")].filter(m => m.dataset.doi);
+  if (!metas.length) return;
+
+  const CACHE_KEY = "bee_openalex_cites_v1";
+  const MAX_AGE = 12 * 3600 * 1000;           // 12h: 즉시 표시용 캐시, 이후 백그라운드 갱신
+  const ORCID = "0000-0002-5290-6192";        // Jaegeon Ryu
+  const MAILTO = "jryu@sogang.ac.kr";         // OpenAlex polite pool
+
+  const norm = (s) => {
+    const m = /10\.\d{4,9}\/[^\s"']+/.exec(s || "");
+    return m ? m[0].split(/[?#]/)[0].replace(/[).,;]+$/, "").toLowerCase() : "";
+  };
+  const paint = (map) => {
+    metas.forEach(m => {
+      const n = map[m.dataset.doi];
+      m.querySelectorAll(".cite-badge").forEach(e => e.remove());
+      if (n == null) return;
+      const sep = document.createElement("span"); sep.className = "m-sep cite-badge"; sep.textContent = "·";
+      const b = document.createElement("span"); b.className = "m-cite cite-badge";
+      b.innerHTML = `Cited by <strong>${n}</strong> <span class="mc-src">OpenAlex</span>`;
+      m.append(sep, b);
+    });
+  };
+
+  // 1) 캐시가 있으면 즉시 표시
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
+  if (cached && cached.map) {
+    paint(cached.map);
+    if (cached.t && (Date.now() - cached.t) < MAX_AGE) return;   // 충분히 최신이면 재요청 생략
+  }
+
+  // 2) OpenAlex에서 최신값 수집(ORCID 기준 전체 저작물, cursor 페이지네이션)
+  try {
+    const map = {};
+    let cursor = "*";
+    for (let i = 0; i < 6 && cursor; i++) {
+      const url = `https://api.openalex.org/works?filter=author.orcid:${ORCID}`
+        + `&select=doi,cited_by_count&per-page=200&cursor=${encodeURIComponent(cursor)}`
+        + `&mailto=${encodeURIComponent(MAILTO)}`;
+      const r = await fetch(url);
+      if (!r.ok) break;
+      const j = await r.json();
+      (j.results || []).forEach(w => {
+        const d = norm(w.doi);
+        if (d) map[d] = w.cited_by_count || 0;
+      });
+      cursor = j.meta && j.meta.next_cursor;
+    }
+    if (Object.keys(map).length) {
+      paint(map);
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), map })); } catch (e) {}
+    }
+  } catch (e) { /* 오프라인/429 등: 캐시 유지 또는 배지 미표시 */ }
 }
 
 /* --------------------------------------------------- render: PI */
