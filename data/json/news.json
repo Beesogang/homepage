@@ -2,6 +2,11 @@
   "items": [
     {
       "type": "award",
+      "text": "Our team SiGnature (led by Junsik Min) was selected as an Outstanding Team in the Next-Generation Engineer Training Program (PRAXIS) and presented at the mid-term results symposium.",
+      "date": "2026.12"
+    },
+    {
+      "type": "award",
       "text": "Congrats! Jin Yong Kwon received the 2026 Best Graduate Student Award.",
       "date": "2026.12"
     },
