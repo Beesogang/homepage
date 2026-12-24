@@ -2,6 +2,11 @@
   "items": [
     {
       "type": "award",
+      "text": "Prof. Jaegeon Ryu received three awards at the 2026 Sogang Ricci Engineering Awards (Dec 23) — Academic Award (Best Paper), Academic Award (Most Cited), and Academic Contribution Award.",
+      "date": "2026.12"
+    },
+    {
+      "type": "award",
       "text": "Our team SiGnature (led by Junsik Min) was selected as an Outstanding Team in the Next-Generation Engineer Training Program (PRAXIS) and presented at the mid-term results symposium (Dec 23, 2026).",
       "date": "2026.12"
     },
