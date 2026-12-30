@@ -1,6 +1,11 @@
 {
   "items": [
     {
+      "type": "misc",
+      "text": "The BEE Lab celebrated the year with its 2026 year-end gathering.",
+      "date": "2026.12"
+    },
+    {
       "type": "award",
       "text": "Prof. Jaegeon Ryu received three awards at the 2026 Sogang Ricci Engineering Awards (Dec 23) — Academic Award (Best Paper), Academic Award (Most Cited), and Academic Contribution Award.",
       "date": "2026.12"
