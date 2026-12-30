@@ -1,6 +1,11 @@
 {
   "items": [
     {
+      "type": "award",
+      "text": "Congrats! Jin Yong Kwon won the Best Student Presentation Award (학생발표경진대회 최우수상) at the 2026 KECS Fall Meeting (ICC Jeju, Nov 18–20) for \"Macromolecular Interfacial Bridge Design for High Active Material Content Si Anode\".",
+      "date": "2026.12.30"
+    },
+    {
       "type": "misc",
       "text": "The BEE Lab held its 2026 year-end gathering on Dec 28 — with everyone dressed in matching red.",
       "date": "2026.12"
@@ -43,11 +48,6 @@
     {
       "type": "misc",
       "text": "The Department of Chemical & Biomolecular Engineering at Sogang University celebrated its 50th anniversary with a commemorative symposium and ceremony.",
-      "date": "2026.11"
-    },
-    {
-      "type": "award",
-      "text": "Congrats! Jin Yong Kwon won the Best Student Presentation Award (학생발표경진대회 최우수상) at the 2026 KECS Fall Meeting (ICC Jeju, Nov 18–20) for \"Macromolecular Interfacial Bridge Design for High Active Material Content Si Anode\".",
       "date": "2026.11"
     },
     {

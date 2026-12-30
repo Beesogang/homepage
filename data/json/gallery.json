@@ -1,6 +1,11 @@
 {
   "items": [
     {
+      "caption": "Jin Yong Kwon — Best Student Presentation Award, KECS 2026 (학생발표경진대회 최우수상)",
+      "date": "2026.12.30",
+      "src": "assets/img/uploads/2026-kwon-kecs-best-presentation.jpg"
+    },
+    {
       "caption": "BEE Lab Year-End Gathering 2026 — all in matching red",
       "date": "2026.12.28",
       "src": "",
@@ -62,11 +67,6 @@
         "assets/img/uploads/2026-sogang-cbe-50th-1.jpg",
         "assets/img/uploads/2026-sogang-cbe-50th-2.jpg"
       ]
-    },
-    {
-      "caption": "Jin Yong Kwon — Best Student Presentation Award, KECS 2026 (학생발표경진대회 최우수상)",
-      "date": "2026.11",
-      "src": "assets/img/uploads/2026-kwon-kecs-best-presentation.jpg"
     },
     {
       "caption": "2026F KECS@제주",
