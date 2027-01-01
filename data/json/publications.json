@@ -334,19 +334,7 @@
       "doi": "https://onlinelibrary.wiley.com/doi/10.1002/advs.202412239"
     },
     {
-      "impact": "IF=24.4, JCR Top 2.6%",
       "num": "56",
-      "highProfile": true,
-      "authors": "Sungho Kim†, Dongjoo Kim†, Youngbi Kim†, Heejae Yang, Hojung Lee, Jieun Kang, Jihoon Han, Youn Soo Kim, Jaegeon Ryu*, Jeong Woo Han*, Soojin Park*",
-      "openAccess": true,
-      "venue": "Advanced Energy Materials, 2024, 14(47), 2402293",
-      "status": "published",
-      "title": "Charge Separation Induced by Asymmetric Surface Charge Effects in Quasi-solid State Electrolyte for Sustainable Anion Storage",
-      "year": 2024,
-      "doi": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/aenm.202402293"
-    },
-    {
-      "num": "55",
       "title": "A Critical Review of Ultrafast Charging Dual-Ion Batteries",
       "authors": "Jin Jun Heo, Jaegeon Ryu*",
       "venue": "Korean Journal of Chemical Engineering, 2025, 42(7), 1331–1351",
@@ -356,6 +344,18 @@
       "tags": [
         "Invited Review"
       ]
+    },
+    {
+      "impact": "IF=24.4, JCR Top 2.6%",
+      "num": "55",
+      "highProfile": true,
+      "authors": "Sungho Kim†, Dongjoo Kim†, Youngbi Kim†, Heejae Yang, Hojung Lee, Jieun Kang, Jihoon Han, Youn Soo Kim, Jaegeon Ryu*, Jeong Woo Han*, Soojin Park*",
+      "openAccess": true,
+      "venue": "Advanced Energy Materials, 2024, 14(47), 2402293",
+      "status": "published",
+      "title": "Charge Separation Induced by Asymmetric Surface Charge Effects in Quasi-solid State Electrolyte for Sustainable Anion Storage",
+      "year": 2024,
+      "doi": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/aenm.202402293"
     },
     {
       "num": "54",
